@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Holiday Penguin Card — Deluxe Edition</title>
+
+<style>
+:root {
+  --penguin-face: white;
+  --penguin-picorna: orange;
+  --penguin-skin: gray;
+  --light-colors: #ff4444, #ffd700, #00ff00, #40c0ff, #ff66ff;
+}
+
+/* Body & Background */
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #bfe7ff, #e8faff);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  font-family: "Helvetica", sans-serif;
+}
+
+/* Header Text */
+.holiday-text {
+  position: absolute;
+  top: 20px;
+  width: 100%;
+  text-align: center;
+  font-size: 2.6rem;
+  color: #ffffff;
+  font-weight: bold;
+  text-shadow: 3px 3px #2c4ea1;
+  z-index: 5;
+}
+
+/* Card To/From */
+.card-message {
+  position: absolute;
+  top: 80px;
+  width: 100%;
+  text-align: center;
+  font-size: 1.3rem;
+  color: #003366;
+  font-weight: bold;
+  z-index: 5;
+}
+
+/* Music Toggle */
+.music-toggle {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 10;
+  background: #ffffffaa;
+  padding: 10px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 2px solid #333;
+}
+
+/* Trees */
+.tree {
+  position: absolute;
+  bottom: 150px;
+  width: 0;
+  height: 0;
+  border-left: 70px solid transparent;
+  border-right: 70px solid transparent;
+  border-bottom: 120px solid #1f5f2e;
+  filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2));
+}
+
+.tree.decorated {
+  border-bottom: 120px solid #1c7c33;
+}
+.tree.decorated::before {
+  content: "🔴 🟡 🔵 🟣 🟢";
+  position: absolute;
+  font-size: 20px;
+  top: 50px;
+  left: -45px;
+}
+
+/* Light Garlands */
+.light {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: blink 1.5s infinite;
+}
+@keyframes blink {
+  50% { opacity: 0.2; }
+}
+
+/* Penguin */
+.penguin {
+  width: 300px;
+  height: 300px;
+  position: relative;
+  z-index: 3;
+}
+.penguin * {
+  position: absolute;
+}
+
+/* Head */
+.penguin-head {
+  width: 50%;
+  height: 45%;
+  background: linear-gradient(45deg, var(--penguin-skin), #efefdc);
+  border-radius: 70% 70% 65% 65%;
+  top: 10%;
+  left: 25%;
+  z-index: 2;
+}
+
+/* Face */
+.face {
+  width: 60%;
+  height: 70%;
+  background-color: var(--penguin-face);
+  border-radius: 70% 70% 60% 60%;
+  top: 15%;
+}
+.face.left { left: 5%; }
+.face.right { right: 5%; }
+
+/* Chin */
+.chin {
+  width: 90%;
+  height: 70%;
+  background-color: var(--penguin-face);
+  top: 25%;
+  left: 5%;
+  border-radius: 70% 70% 100% 100%;
+}
+
+/* Eyes */
+.eye {
+  width: 15%;
+  height: 17%;
+  background-color: black;
+  border-radius: 50%;
+  top: 45%;
+}
+.eye.left { left: 25%; }
+.eye.right { right: 25%; }
+
+.eye-lid { 
+  width: 150%; 
+  height: 100%; 
+  background-color: var(--penguin-face); 
+  top: 25%; 
+  left: -23%; 
+  border-radius: 50%; 
+}
+
+/* Blush */
+.blush {
+  width: 15%;
+  height: 10%;
+  background-color: pink;
+  top: 65%;
+  border-radius: 50%;
+}
+.blush.left { left: 15%; }
+.blush.right { right: 15%; }
+
+/* Beak */
+.beak {
+  background-color: var(--penguin-picorna);
+  border-radius: 50%;
+}
+.beak.top {
+  width: 20%;
+  height: 10%;
+  top: 60%;
+  left: 40%;
+}
+.beak.bottom {
+  width: 16%;
+  height: 10%;
+  top: 65%;
+  left: 42%;
+}
+
+/* Shirt */
+.shirt {
+  font: bold 25px Helvetica, sans-serif;
+  top: 165px;
+  left: 127.5px;
+  color: #6a6969;
+  z-index: 1;
+  text-align: center;
+}
+.shirt div { top: 22.5px; left: 12px; }
+
+/* Scarf */
+.scarf {
+  width: 120px;
+  height: 20px;
+  background: red;
+  border-radius: 10px;
+  top: 150px;
+  left: 90px;
+  transform: rotate(5deg);
+}
+.scarf::after {
+  content: "";
+  width: 25px;
+  height: 50px;
+  background: red;
+  position: absolute;
+  left: 90px;
+  top: 15px;
+  border-radius: 10px;
+}
+
+/* Body */
+.penguin-body {
+  width: 53%;
+  height: 45%;
+  background: linear-gradient(45deg, #868585, #eae7e7 25%, white 67%);
+  border-radius: 80% 80% 100% 100%;
+  top: 40%;
+  left: 23.5%;
+  z-index: 1;
+}
+
+/* Grey bib/pectoral area */
+.penguin-body::before {
+  content: "";
+  position: absolute;
+  width: 50%;
+  height: 45%;
+  background-color: var(--penguin-skin);
+  top: 10%;
+  left: 25%;
+  border-radius: 0 0 100% 100%;
+  opacity: 0.7;
+  z-index: 2;
+}
+
+/* Belly Message */
+.belly-message {
+  width: 120px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 16px;
+  color: #fff;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 1.5s infinite;
+  background: linear-gradient(90deg, red, orange, yellow, green, blue, violet);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  z-index: 3;
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.2); }
+}
+
+/* Arms */
+.arm {
+  width: 30%;
+  height: 60%;
+  background: linear-gradient(90deg, var(--penguin-skin), #d1d2c7);
+  border-radius: 30% 30% 30% 120%;
+  z-index: -1;
+}
+.arm.left {
+  top: 35%;
+  left: 5%;
+  transform-origin: top left;
+  animation: wave 3s linear infinite;
+}
+.arm.right {
+  top: 0%;
+  right: -5%;
+  transform: rotate(-45deg);
+}
+
+@keyframes wave {
+  10% { transform: rotate(110deg) scaleX(-1); }
+  20% { transform: rotate(130deg) scaleX(-1); }
+  30% { transform: rotate(110deg) scaleX(-1); }
+  40% { transform: rotate(130deg) scaleX(-1); }
+}
+
+/* Feet */
+.foot {
+  width: 15%;
+  height: 30%;
+  background-color: var(--penguin-picorna);
+  top: 85%;
+  border-radius: 50%;
+  z-index: -1;
+}
+.foot.left { left: 25%; transform: rotate(80deg); }
+.foot.right { right: 25%; transform: rotate(-80deg); }
+
+/* Snowflakes */
+.snowflake {
+  position: absolute;
+  top: -10px;
+  color: white;
+  font-size: 10px;
+  opacity: 0.9;
+  animation: fall linear forwards;
+}
+@keyframes fall {
+  to { transform: translateY(110vh); opacity: 0; }
+}
+
+/* Belly sparkles */
+.belly-message .sparkle {
+  position: absolute;
+  font-size: 8px;
+  color: white;
+  opacity: 0.9;
+  animation: sparkleFloat 1.5s ease-out forwards;
+}
+@keyframes sparkleFloat {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  50% { transform: translate(calc(-5px + 10px * var(--randX)), calc(-10px + 20px * var(--randY))) scale(1.2); opacity: 0.8; }
+  100% { transform: translate(calc(-10px + 20px * var(--randX)), calc(-20px + 40px * var(--randY))) scale(0.5); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="holiday-text">❄️ Happy Holidays! ❄️</div>
+<div class="card-message">To: You 💙  From: Tori 🐧</div>
+<div class="music-toggle" onclick="toggleMusic()">🎶 Toggle Music</div>
+
+<!-- Trees -->
+<div class="tree" style="left: 10%;"></div>
+<div class="tree decorated" style="left: 50%;"></div>
+<div class="tree" style="left: 80%;"></div>
+
+<!-- Penguin -->
+<div class="penguin">
+  <div class="penguin-head">
+    <div class="face left"></div>
+    <div class="face right"></div>
+    <div class="chin"></div>
+    <div class="eye left"><div class="eye-lid"></div></div>
+    <div class="eye right"><div class="eye-lid"></div></div>
+    <div class="blush left"></div>
+    <div class="blush right"></div>
+    <div class="beak top"></div>
+    <div class="beak bottom"></div>
+  </div>
+
+  <div class="scarf"></div>
+
+  <div class="shirt"><div>💜</div><p>Merry Xmas</p></div>
+
+  <div class="penguin-body">
+    <div class="arm left"></div>
+    <div class="arm right"></div>
+    <div class="foot left"></div>
+    <div class="foot right"></div>
+
+    <!-- Belly Message -->
+    <div class="belly-message">🎀 Warm Hugs</div>
+  </div>
+</div>
+
+<!-- Background Music -->
+<audio id="bg-music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/12/13/audio_34d09b72c1.mp3?filename=christmas-magic-126735.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Music toggle
+function toggleMusic() {
+  const audio = document.getElementById("bg-music");
+  if (audio.paused) audio.play();
+  else audio.pause();
+}
+
+// Snowflakes
+function createSnowflake() {
+  const snow = document.createElement("div");
+  snow.classList.add("snowflake");
+  snow.textContent = "❄";
+  snow.style.left = Math.random() * window.innerWidth + "px";
+  snow.style.fontSize = (Math.random() * 12 + 8) + "px";
+  snow.style.opacity = Math.random();
+  snow.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(snow);
+  setTimeout(() => snow.remove(), 6000);
+}
+setInterval(createSnowflake, 120);
+
+// Sparkles around belly message
+function createBellySparkle() {
+  const message = document.querySelector(".belly-message");
+  const sparkle = document.createElement("div");
+  sparkle.classList.add("sparkle");
+  sparkle.textContent = "✦";
+  sparkle.style.setProperty('--randX', Math.random());
+  sparkle.style.setProperty('--randY', Math.random());
+  sparkle.style.left = Math.random() * message.offsetWidth + "px";
+  sparkle.style.top = Math.random() * message.offsetHeight + "px";
+  message.appendChild(sparkle);
+  setTimeout(() => sparkle.remove(), 1500);
+}
+setInterval(createBellySparkle, 300);
+
+// Tree lights
+function createLights() {
+  const trees = document.querySelectorAll(".tree");
+  trees.forEach(tree => {
+    for (let i = 0; i < 12; i++) {
+      const bulb = document.createElement("div");
+      bulb.classList.add("light");
+      const colors = ["#ff4444", "#ffd700", "#00ff00", "#40c0ff", "#ff66ff"];
+      bulb.style.background = colors[Math.floor(Math.random()*colors.length)];
+      bulb.style.left = (-50 + Math.random()*100) + "px";
+      bulb.style.top = (20 + Math.random()*80) + "px";
+      bulb.style.animationDelay = (Math.random()*1.5) + "s";
+      tree.appendChild(bulb);
+    }
+  });
+}
+createLights();
+</script>
+
+</body>
+</html>
